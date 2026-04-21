@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>购物车</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, sans-serif;
+        }
+        body {
+            background: #f0f2f5;
+            padding: 30px;
+        }
+        h2 {
+            text-align: center;
+            color: #1f2937;
+            margin-bottom: 20px;
+            font-size: 26px;
+        }
+        .back-btn {
+            display: inline-block;
+            background: #ff6b35;
+            color: #fff;
+            padding: 9px 22px;
+            border-radius: 30px;
+            text-decoration: none;
+            transition: all 0.25s;
+        }
+        .back-btn:hover {
+            background: #e55a25;
+            transform: scale(1.05);
+        }
+        hr {
+            border: none;
+            height: 1px;
+            background: #ddd;
+            margin: 25px 0;
+        }
+        .cart-item {
+            background: #fff;
+            border-radius: 16px;
+            padding: 20px 24px;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+            font-size: 16px;
+            color: #333;
+        }
+        h3 {
+            color: #e53935;
+            font-size: 22px;
+            margin: 15px 0;
+        }
+        .order-btn {
+            display: inline-block;
+            background: #10b981;
+            color: white;
+            padding: 10px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 16px;
+            transition: 0.2s;
+        }
+        .order-btn:hover {
+            background: #059669;
+        }
+    </style>
+</head>
+<body>
+    <h2>我的购物车</h2>
+    <a href="/index" class="back-btn">继续点餐</a>
+    <hr>
+
+    {% for item in cart %}
+        <div class="cart-item">
+            🍱 {{ item.food_name }} —— {{ item.price }} 元
+        </div>
+    {% endfor %}
+
+    <hr>
+    <h3>💰 订单总计：{{ total }} 元</h3>
+    <a href="/createorder" class="order-btn">立即提交订单</a>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>个人中心</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft Yahei", system-ui, sans-serif;
+        }
+        body {
+            background: #f0f2f5;
+            padding: 30px;
+        }
+        h2 {
+            text-align: center;
+            color: #1f2937;
+            margin-bottom: 28px;
+            font-size: 28px;
+            font-weight: 600;
+        }
+        .user-info {
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 28px;
+            margin-bottom: 30px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.07);
+            font-size: 18px;
+            color: #333;
+            line-height: 2.2;
+        }
+        hr {
+            border: none;
+            height: 1px;
+            background: #e5e7eb;
+            margin: 20px 0 30px;
+        }
+        .menu a {
+            display: block;
+            background: linear-gradient(120deg,#ff7a45,#ff6b35);
+            color: #fff;
+            text-decoration: none;
+            padding: 14px 22px;
+            border-radius: 14px;
+            margin: 14px 0;
+            text-align: center;
+            font-size: 16px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        .menu a:hover {
+            background: linear-gradient(120deg,#ff6029,#e55a25);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(255,107,53,0.2);
+        }
+    </style>
+</head>
+<body>
+    <h2>个人中心</h2>
+
+    <div class="user-info">
+        👤 用户账号：{{ session.username }}<br>
+        🎖 用户身份：{{ session.role }}
+    </div>
+
+    <hr>
+
+    <div class="menu">
+        {% if session.role == 'rider' %}
+            <a href="/rider">🚴 骑手接单大厅</a>
+        {% endif %}
+
+        <a href="/index">🍱 菜品点餐大厅</a>
+        <a href="/order">📋 我的全部订单</a>
+        <a href="/logout">🚪 安全退出登录</a>
+    </div>
+
+</body>
+</html>

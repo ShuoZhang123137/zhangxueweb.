@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>菜品列表</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft Yahei", sans-serif;
+        }
+        body {
+            background-color: #f5f7fa;
+            padding: 40px;
+            line-height: 1.6;
+        }
+        h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 25px;
+            font-size: 28px;
+        }
+        .nav {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .nav a {
+            color: #fff;
+            background: #ff7222;
+            padding: 8px 18px;
+            border-radius: 20px;
+            text-decoration: none;
+            margin: 0 10px;
+            transition: 0.3s;
+        }
+        .nav a:hover {
+            background: #ff5500;
+        }
+        hr {
+            border: none;
+            border-top: 1px solid #eee;
+            margin: 20px 0;
+        }
+        .food-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 18px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            transition: 0.3s;
+        }
+        .food-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.12);
+        }
+        h4 {
+            color: #222;
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+        p {
+            color: #555;
+            margin: 6px 0;
+        }
+        .add-btn {
+            display: inline-block;
+            margin-top: 10px;
+            color: white;
+            background: #27c970;
+            padding: 6px 14px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        .add-btn:hover {
+            background: #1da85c;
+        }
+    </style>
+</head>
+<body>
+    <h2>食堂美味菜品</h2>
+    <div class="nav">
+        <a href="/cart">购物车</a>
+        <a href="/order">我的订单</a>
+        <a href="/user">个人中心</a>
+    </div>
+    <hr>
+
+    {% for food in foods %}
+        <div class="food-card">
+            <h4>{{ food.name }}</h4>
+            <p>💰 价格：{{ food.price }} 元</p>
+            <p>🏫 食堂：{{ food.canteen }}</p>
+            <a href="/addcart/{{ food.id }}" class="add-btn">立即加入购物车</a>
+        </div>
+    {% endfor %}
+</body>
+</html>

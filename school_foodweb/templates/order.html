@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>我的订单</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, sans-serif;
+        }
+        body {
+            background: #f0f2f5;
+            padding: 30px;
+        }
+        h2 {
+            text-align: center;
+            color: #1f2937;
+            margin-bottom: 20px;
+            font-size: 26px;
+        }
+        .back-btn {
+            display: inline-block;
+            background: #ff6b35;
+            color: #fff;
+            padding: 9px 22px;
+            border-radius: 30px;
+            text-decoration: none;
+            transition: all 0.25s;
+        }
+        .back-btn:hover {
+            background: #e55a25;
+            transform: scale(1.05);
+        }
+        hr {
+            border: none;
+            height: 1px;
+            background: #ddd;
+            margin: 25px 0;
+        }
+        .order-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+            transition: 0.3s;
+        }
+        .order-card:hover {
+            box-shadow: 0 8px 24px rgba(255,107,53,0.12);
+        }
+        .order-card p {
+            font-size: 16px;
+            color: #333;
+            margin: 8px 0;
+        }
+    </style>
+</head>
+<body>
+    <h2>我的订单</h2>
+    <a href="/index" class="back-btn">返回点餐</a>
+    <hr>
+
+    {% for o in orders %}
+        <div class="order-card">
+            📝 订单号：{{ o.id }}<br>
+            📌 状态：{{ o.status }}<br>
+            💰 总价：{{ o.total_price }} 元
+        </div>
+    {% endfor %}
+</body>
+</html>
